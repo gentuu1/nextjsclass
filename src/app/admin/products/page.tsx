@@ -1,6 +1,7 @@
 import ProductListS from "@/app/components/ProductListS"
 import { Suspense } from "react"
 import Loading from './loading'
+import styles from './products.module.css'
 
 // a
 
@@ -11,6 +12,10 @@ const Page = () => {
       <Suspense fallback={<Loading/>} >
         <ProductListS />
       </Suspense>
+
+      <div>
+
+      </div>
 
 
       {/* or */}

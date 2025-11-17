@@ -1,5 +1,4 @@
 
-
 import ProductList from "@/app/components/ProductList"
 import { Product } from "@/app/utils/type"
 
@@ -26,7 +25,6 @@ const ProductListS = async () => {
                     <p className="text-green-600 font-bold mt-2">${product.price}</p>
                 </div>
             ))}
-
         </div>
     )
 }

@@ -3,22 +3,46 @@
 import { refresh, revalidatePath } from "next/cache"
 import { dbConnect } from "./dbConnect"
 import productModel from "@/models/model"
+import { MongooseError } from "mongoose"
 
 
 export const addProduct = async (form: {title:string, price:string}) => {
-   await dbConnect()
+   try {
+       await dbConnect()
+       const isExisting = await productModel.findOne({title:form.title})
 
-    const postData = {
-        title: form.title,
-        price: form.price
-    }
-    
-    const post = await productModel.create(postData)
+       if(isExisting){
+         return {
+            status :false,
+            message : "A product with this title already exist"
+         }
+       }
 
-// revalidatePath only works on server component/functions
-    revalidatePath('admin/products')
+       const postData = {
+           title: form.title,
+           price: form.price,
+           status: true,
+           message : ''
+       }
 
-    return postData
+       const post = await productModel.create(postData)
+
+       // revalidatePath only works on server component/functions
+       revalidatePath('admin/products')
+
+       return postData
+   } catch (error) {
+        if(error instanceof MongooseError && (error as any).code == 11000){
+            return {
+                status: false,
+                message: "A product with this title already exist"
+            }
+        }
+        return {
+            status : false,
+            message : 'something went wrong'
+        }
+   }
 }
 
 
