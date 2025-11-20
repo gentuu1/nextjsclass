@@ -44,9 +44,7 @@ const Page = () => {
 
     return (
         <div className="h-screen w-full flex items-center justify-center bg-gray-100">
-            <div
-                
-                className=" rounded-xl p-3 w-full max-w-xl bg-white shadow flex flex-col gap-4">
+            <div className=" rounded-xl p-3 w-full max-w-xl bg-white shadow flex flex-col gap-6">
                 <h3 className="text-lg font-medium">New client Product Page</h3>
                 <input
                     ref={titleRef}
