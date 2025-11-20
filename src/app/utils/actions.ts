@@ -119,8 +119,14 @@ export const singIn = async(LogData:{email:string, password:string})=>{
 
        const cookieStore = await cookies();
        const token = await encrypt({_id:user._id})
-       cookieStore.set('token', token)
-       console.log(token)
+       cookieStore.set('token', token, {
+        httpOnly:true,
+        secure:true,
+        sameSite:'lax',
+        path:'/',
+        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+       })
+       
        return {
            success: true,
            message: 'user successfully logged in'

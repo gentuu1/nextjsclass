@@ -1,12 +1,15 @@
 "use client"
 import React, { ChangeEvent, useState } from 'react'
 import { singIn } from '../utils/actions'
+import { useRouter } from 'next/navigation'
 
 const Page = () => {
     const [user, setuser] = useState({
         email:'',
         password:''
     })
+
+    const route = useRouter()
     const handleInput =(e: ChangeEvent<HTMLInputElement>)=>{
             const name = e.target.name;
             const value = e.target.value;
@@ -26,6 +29,7 @@ const Page = () => {
                 alert(response.message)
             }else{
                 alert(response.message)
+                route.push('/admin')
             }
             
         }
