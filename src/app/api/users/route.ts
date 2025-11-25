@@ -2,7 +2,7 @@ import { dbConnect } from "@/app/utils/dbConnect";
 import { userModel } from "@/models/user";
 import { NextRequest, NextResponse } from "next/server";
 
-export const GET = async (req:NextRequest, res:NextResponse)=>{
+export const GET = async (req: NextRequest) => {
     await dbConnect()
     const users = await userModel.find()
     // const users = [
@@ -12,5 +12,5 @@ export const GET = async (req:NextRequest, res:NextResponse)=>{
     //     {firstname:'Gentuu', lastname:'Azeez', age:20}
     // ]
 
-    return NextResponse.json({success:true, users})
+    return NextResponse.json({ success: true, users })
 }
