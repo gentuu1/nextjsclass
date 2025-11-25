@@ -15,6 +15,7 @@ export default function AdminLayout ({
             <Link className="hover:text-gray-400 transition" href={'/admin/products'}>products</Link>
                 <Link className="hover:text-gray-400 transition" href={'/admin/newproduct'}>New product</Link>
                 <Link className="hover:text-gray-400 transition" href={'/admin/new-client-product'}>New client product</Link>
+                <Link className="hover:text-gray-400 transition" href={'/admin/profile'}>profile</Link>
 
             </div>
             {children}

@@ -9,6 +9,7 @@ import { userModel } from "@/models/user"
 import { log } from "console"
 import { cookies } from "next/headers"
 import { encrypt } from "./session"
+import { redirect } from "next/navigation"
 
 
 export const addProduct = async (form: {title:string, price:string}) => {
@@ -60,7 +61,7 @@ export const signUp = async (userData: {
     try {
         const salt = await bcrypt.genSalt(10)
         const hash = await bcrypt.hash(userData.password, salt)
-        userData.password= hash
+        userData.password = hash
 
         await dbConnect()
         const existUser = await userModel.findOne({email:userData.email})
@@ -118,7 +119,7 @@ export const singIn = async(LogData:{email:string, password:string})=>{
        }
 
        const cookieStore = await cookies();
-       const token = await encrypt({_id:user._id})
+       const token = await encrypt({_id:user._id.toString()})
        cookieStore.set('token', token, {
         httpOnly:true,
         secure:true,
@@ -137,6 +138,18 @@ export const singIn = async(LogData:{email:string, password:string})=>{
         message: ' something went wrong'
     }
    }
+}
+
+export const logout = async () =>{
+    try {
+        const cookieStore = await cookies()
+        cookieStore.delete('token')
+        redirect("/signin")
+
+    } catch (error) {
+        redirect("/signin")
+    }
+
 }
 
 
