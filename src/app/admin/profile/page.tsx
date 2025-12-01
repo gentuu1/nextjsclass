@@ -2,7 +2,6 @@ import { logout } from '@/app/utils/actions'
 import { verifyUser } from '@/app/utils/session'
 import { redirect } from 'next/navigation'
 
-import React from 'react'
 
 const Page = async() => {
 const {user,success} = await verifyUser()

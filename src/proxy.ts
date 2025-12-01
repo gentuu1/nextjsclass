@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, ProxyConfig } from "next/server";
 import { auth } from "./app/utils/session";
 
-const publicRoutes = ['/', '/signin', '/signup', '/ts']
+const publicRoutes = ['/', '/signin', '/signup', '/ts', '/createPractice']
 
 export default async function proxy (req:NextRequest){
     const path = req.nextUrl.pathname

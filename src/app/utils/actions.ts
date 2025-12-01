@@ -6,10 +6,10 @@ import productModel from "@/models/model"
 import { MongooseError } from "mongoose"
 import * as bcrypt from "bcrypt"
 import { userModel } from "@/models/user"
-import { log } from "console"
 import { cookies } from "next/headers"
 import { encrypt } from "./session"
 import { redirect } from "next/navigation"
+import cloudinary from "./cloudinary"
 
 
 export const addProduct = async (form: {title:string, price:string}) => {
@@ -147,11 +147,32 @@ export const logout = async () =>{
         redirect("/signin")
 
     } catch (error) {
+
         redirect("/signin")
     }
-
 }
 
+// export const addPhoto =async(photo:string)=>{
+//     await dbConnect()
+
+//     let uploadedImage;
+
+//     if(!photo){
+//         return {
+//             success:false,
+//             message:'input image'
+//         }
+//     }
+
+//     uploadedImage =await cloudinary.uploader.upload(photo,{
+//         folder:'nextjsclass/users',
+//         transformation:[
+//             {width:500, height:500, crop:'fill'}
+//         ]
+//     })
+
+//     const result = await 
+// }
 
 
 // export const addProduct = async (form: FormData) => {
